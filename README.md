@@ -1,17 +1,38 @@
 # 畅课 / TronClass 签到二维码与平台接口研究笔记
 
-> 非官方研究笔记 · 全零占位模板 · 不含真实令牌
+> 非官方研究笔记 · 含历史样例清晰重建版与全零占位模板
 
-课堂大屏上的畅课（TronClass）签到二维码，扫出来到底是什么？这个仓库整理了对 **7 枚历史二维码样本**的本地解码结果，并给出它们共用的 65 字节载荷格式、全零占位模板、结构示意图和可能性分析。
+课堂大屏上的畅课（TronClass）签到二维码，扫出来到底是什么？这个仓库公开了 **7 枚历史二维码样本的清晰重建版**及完整解码字段，并给出它们共用的 65 字节载荷格式、全零占位模板、结构示意图和可能性分析。
 
 除了二维码载荷结构，这里也记录对畅课学生端接口的只读核对：[平台接口清单与本地接入情况](docs/api-inventory.md)（2026-12-17）。
 
 > [!IMPORTANT]
-> 这里的“全零模板二维码”只是一个**可以正常解码的格式占位码**，不是平台签发的有效签到令牌，不能用于签到。仓库只做格式观察和教学示意，不包含密钥推导、伪造、爆破或绕过考勤的代码。
+> 仓库里有两类二维码图片：`samples/` 是 **7 枚真实但已失效的历史令牌**的清晰重建版，只供研究；`assets/rollcall-qr-template-zero.png` 是**全零占位模板**，只是可以正常解码的格式占位码。两类都不能用于现在的签到。仓库只做格式观察和教学示意，不包含密钥推导、伪造、爆破或绕过考勤的代码。
 
 ## 一张图看懂
 
 ![签到码载荷的共用结构：全零占位模板](assets/rollcall-qr-shared-structure.png)
+
+## 历史样例清晰重建版
+
+[`samples/`](samples/README.md) 公开了七枚历史课堂签到二维码的清晰重建版：逐枚从原始课堂照片解码出 65 字节完整载荷，再用统一的 Version 4 / M、掩码 2、每模块 16 px 重新编码为 656 × 656 PNG，并用解码器回读确认与原照片载荷逐字节一致。原始手机照片不公开。
+
+> [!WARNING]
+> 以下都是过去已经结束的签到轮次留下的历史令牌，早已被轮换或失效，仅用于格式研究和校验，不能用于签到。
+
+| 编号 | 载荷内时间（UTC+8） | 短字段 A | Unix 时间戳 | 核心变量区（32 位十六进制） | 短字段 B | 清晰版 |
+|---|---|---|---|---|---|---|
+| `sample-01` | 2026-06-05 14:02:51 | `30r8` | `1780639371` | `1feb207eeda9205cfbcfd931bf594e0a` | `ev58` | [PNG](samples/sample-01.png) |
+| `sample-02` | 2026-06-09 14:02:06 | `2y18` | `1780984926` | `7f80e21b6bee4e1025bf9e7fd28faf3d` | `ewgt` | [PNG](samples/sample-02.png) |
+| `sample-03` | 2026-12-02 08:01:22 | `39jn` | `1796169682` | `d0533b78546b896f70dd9dfc06f70310` | `g6i2` | [PNG](samples/sample-03.png) |
+| `sample-04` | 2026-11-18 09:42:35 | `34lw` | `1794966155` | `efc2ea7ad1707cb09a28ebb065c0d43c` | `fyan` | [PNG](samples/sample-04.png) |
+| `sample-05` | 2026-11-18 08:00:22 | `39jn` | `1794960022` | `cc8bfa326c2ddf332cb91d0453de6d7c` | `fy65` | [PNG](samples/sample-05.png) |
+| `sample-06` | 2026-11-18 07:59:52 | `39jn` | `1794959992` | `626479efef8474a0bb53e3560d534edc` | `fy65` | [PNG](samples/sample-06.png) |
+| `sample-07` | 2026-12-14 08:40:42 | `34qw` | `1797208842` | `834931be4e48126b84ff1d7cb607e748` | `gck8` | [PNG](samples/sample-07.png) |
+
+![历史样例 sample-01 清晰重建版](samples/sample-01.png)
+
+七张清晰版和完整字节清单见 [samples/README.md](samples/README.md)，可运行 `python tools/verify_samples.py` 逐枚离线校验。
 
 ## 快速开始
 
@@ -144,8 +165,19 @@
 │   ├── api-inventory.md
 │   ├── payload-format.md
 │   └── qr-token-risk-notes.md
+├── samples/
+│   ├── README.md
+│   ├── manifest.json
+│   ├── sample-01.png
+│   ├── sample-02.png
+│   ├── sample-03.png
+│   ├── sample-04.png
+│   ├── sample-05.png
+│   ├── sample-06.png
+│   └── sample-07.png
 ├── tools/
-│   └── make_zero_template.py
+│   ├── make_zero_template.py
+│   └── verify_samples.py
 └── assets/
     ├── qr-structure-v4.png
     ├── rollcall-qr-template-zero.png
@@ -164,9 +196,16 @@ python tools/make_zero_template.py
 
 脚本只会写入固定全零模板，不接受外部令牌，也不访问网络；生成后会重新读取图片验证内容是否为那 65 个占位字节。
 
+历史样例的校验只读取本地图片和清单：
+
+```bash
+python -m pip install Pillow zxing-cpp
+python tools/verify_samples.py
+```
+
 ## 范围与说明
 
-- 记录日期：2026-12-16。格式结论来自有限历史样本的字节对照，仍可能有样本尚未覆盖的分支，平台也可能随时调整实现。
+- 记录日期：2026-12-16；2026-12-18 补录七枚历史样例的清晰重建版、完整解码字段和校验脚本。格式结论来自有限历史样本的字节对照，仍可能有样本尚未覆盖的分支，平台也可能随时调整实现。
 - 外层 QR 的掩码、是否压缩、纠错级别等编码细节可以变化；本仓库只描述观察到的业务载荷格式。
 - 请仅用于本人已获授权的系统兼容性研究、二维码编码教学或负责任的安全披露，遵守学校考勤规定和平台条款。
 
@@ -180,6 +219,6 @@ python tools/make_zero_template.py
 
 ## 许可证
 
-本仓库的脚本、文档、示意图和占位二维码统一采用 [MIT License](LICENSE) 授权。
+本仓库的脚本、文档、示意图和二维码图片统一采用 [MIT License](LICENSE) 授权。
 
 Copyright (c) 2026 Wangshu-LunaDriver
