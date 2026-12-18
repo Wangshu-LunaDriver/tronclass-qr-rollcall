@@ -15,7 +15,7 @@
 
 ## 历史样例清晰重建版
 
-[`samples/`](samples/README.md) 公开了七枚历史课堂签到二维码的清晰重建版：逐枚从原始课堂照片解码出 65 字节完整载荷，再用统一的 Version 4 / M、掩码 2、每模块 16 px 重新编码为 656 × 656 PNG，并用解码器回读确认与原照片载荷逐字节一致。原始手机照片不公开。
+[`samples/`](samples/README.md) 公开了七枚历史课堂签到二维码的清晰重建版：逐枚从原始课堂照片解码出 65 字节完整载荷，再用统一的 Version 4 / M、掩码 2、每模块 16 px 重新编码为 656 × 656 PNG，并用解码器回读确认与原照片载荷逐字节一致。原始手机照片不公开。编号按二维码载荷里的时间从早到晚排列。
 
 > [!WARNING]
 > 以下都是过去已经结束的签到轮次留下的历史令牌，早已被轮换或失效，仅用于格式研究和校验，不能用于签到。
@@ -24,10 +24,10 @@
 |---|---|---|---|---|---|---|
 | `sample-01` | 2026-06-05 14:02:51 | `30r8` | `1780639371` | `1feb207eeda9205cfbcfd931bf594e0a` | `ev58` | [PNG](samples/sample-01.png) |
 | `sample-02` | 2026-06-09 14:02:06 | `2y18` | `1780984926` | `7f80e21b6bee4e1025bf9e7fd28faf3d` | `ewgt` | [PNG](samples/sample-02.png) |
-| `sample-03` | 2026-12-02 08:01:22 | `39jn` | `1796169682` | `d0533b78546b896f70dd9dfc06f70310` | `g6i2` | [PNG](samples/sample-03.png) |
-| `sample-04` | 2026-11-18 09:42:35 | `34lw` | `1794966155` | `efc2ea7ad1707cb09a28ebb065c0d43c` | `fyan` | [PNG](samples/sample-04.png) |
-| `sample-05` | 2026-11-18 08:00:22 | `39jn` | `1794960022` | `cc8bfa326c2ddf332cb91d0453de6d7c` | `fy65` | [PNG](samples/sample-05.png) |
-| `sample-06` | 2026-11-18 07:59:52 | `39jn` | `1794959992` | `626479efef8474a0bb53e3560d534edc` | `fy65` | [PNG](samples/sample-06.png) |
+| `sample-03` | 2026-11-18 07:59:52 | `39jn` | `1794959992` | `626479efef8474a0bb53e3560d534edc` | `fy65` | [PNG](samples/sample-03.png) |
+| `sample-04` | 2026-11-18 08:00:22 | `39jn` | `1794960022` | `cc8bfa326c2ddf332cb91d0453de6d7c` | `fy65` | [PNG](samples/sample-04.png) |
+| `sample-05` | 2026-11-18 09:42:35 | `34lw` | `1794966155` | `efc2ea7ad1707cb09a28ebb065c0d43c` | `fyan` | [PNG](samples/sample-05.png) |
+| `sample-06` | 2026-12-02 08:01:22 | `39jn` | `1796169682` | `d0533b78546b896f70dd9dfc06f70310` | `g6i2` | [PNG](samples/sample-06.png) |
 | `sample-07` | 2026-12-14 08:40:42 | `34qw` | `1797208842` | `834931be4e48126b84ff1d7cb607e748` | `gck8` | [PNG](samples/sample-07.png) |
 
 ![历史样例 sample-01 清晰重建版](samples/sample-01.png)

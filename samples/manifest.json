@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "七枚历史课堂签到二维码的清晰重建版：按原始截图解码出的 65 字节载荷重新编码，均为已失效的历史令牌，仅用于格式研究。",
+  "description": "七枚历史课堂签到二维码的清晰重建版：按原始截图解码出的 65 字节载荷重新编码，按载荷内时间从早到晚排序；均为已失效的历史令牌，仅用于格式研究。",
   "reencode": {
     "format": "QR Code",
     "version": 4,
@@ -44,34 +44,20 @@
     {
       "id": "sample-03",
       "image": "sample-03.png",
-      "payload_hex": "2f6a3f703d307e1033396a6e21337e31373936313639363832643035333362373835343662383936663730646439646663303666373033313021347e1067366932",
+      "payload_hex": "2f6a3f703d307e1033396a6e21337e31373934393539393932363236343739656665663834373461306262353365333536306435333465646321347e1066793635",
       "length_bytes": 65,
       "short_a": "39jn",
-      "payload_timestamp_unix": 1796169682,
-      "payload_time_utc": "2026-12-02T00:01:22Z",
-      "payload_time_utc_plus_8": "2026-12-02T08:01:22+08:00",
-      "core_hex": "d0533b78546b896f70dd9dfc06f70310",
-      "short_b": "g6i2",
-      "image_sha256": "a6b5340b5393b11c515a7e9585fea9b38e666c04ea3bba40419065c5cd4ee2c9",
-      "image_bytes": 2966
+      "payload_timestamp_unix": 1794959992,
+      "payload_time_utc": "2026-11-17T23:59:52Z",
+      "payload_time_utc_plus_8": "2026-11-18T07:59:52+08:00",
+      "core_hex": "626479efef8474a0bb53e3560d534edc",
+      "short_b": "fy65",
+      "image_sha256": "8c92310eed18bd38ade5a9c244fb8468033ab4d3369991a6c8a3b95f028ea83e",
+      "image_bytes": 2949
     },
     {
       "id": "sample-04",
       "image": "sample-04.png",
-      "payload_hex": "2f6a3f703d307e1033346c7721337e31373934393636313535656663326561376164313730376362303961323865626230363563306434336321347e106679616e",
-      "length_bytes": 65,
-      "short_a": "34lw",
-      "payload_timestamp_unix": 1794966155,
-      "payload_time_utc": "2026-11-18T01:42:35Z",
-      "payload_time_utc_plus_8": "2026-11-18T09:42:35+08:00",
-      "core_hex": "efc2ea7ad1707cb09a28ebb065c0d43c",
-      "short_b": "fyan",
-      "image_sha256": "b45a3328642671aeb127f197e2739f5707e617bd45622b2fb32b995b6ae7d89d",
-      "image_bytes": 2970
-    },
-    {
-      "id": "sample-05",
-      "image": "sample-05.png",
       "payload_hex": "2f6a3f703d307e1033396a6e21337e31373934393630303232636338626661333236633264646633333263623931643034353364653664376321347e1066793635",
       "length_bytes": 65,
       "short_a": "39jn",
@@ -84,18 +70,32 @@
       "image_bytes": 2966
     },
     {
+      "id": "sample-05",
+      "image": "sample-05.png",
+      "payload_hex": "2f6a3f703d307e1033346c7721337e31373934393636313535656663326561376164313730376362303961323865626230363563306434336321347e106679616e",
+      "length_bytes": 65,
+      "short_a": "34lw",
+      "payload_timestamp_unix": 1794966155,
+      "payload_time_utc": "2026-11-18T01:42:35Z",
+      "payload_time_utc_plus_8": "2026-11-18T09:42:35+08:00",
+      "core_hex": "efc2ea7ad1707cb09a28ebb065c0d43c",
+      "short_b": "fyan",
+      "image_sha256": "b45a3328642671aeb127f197e2739f5707e617bd45622b2fb32b995b6ae7d89d",
+      "image_bytes": 2970
+    },
+    {
       "id": "sample-06",
       "image": "sample-06.png",
-      "payload_hex": "2f6a3f703d307e1033396a6e21337e31373934393539393932363236343739656665663834373461306262353365333536306435333465646321347e1066793635",
+      "payload_hex": "2f6a3f703d307e1033396a6e21337e31373936313639363832643035333362373835343662383936663730646439646663303666373033313021347e1067366932",
       "length_bytes": 65,
       "short_a": "39jn",
-      "payload_timestamp_unix": 1794959992,
-      "payload_time_utc": "2026-11-17T23:59:52Z",
-      "payload_time_utc_plus_8": "2026-11-18T07:59:52+08:00",
-      "core_hex": "626479efef8474a0bb53e3560d534edc",
-      "short_b": "fy65",
-      "image_sha256": "8c92310eed18bd38ade5a9c244fb8468033ab4d3369991a6c8a3b95f028ea83e",
-      "image_bytes": 2949
+      "payload_timestamp_unix": 1796169682,
+      "payload_time_utc": "2026-12-02T00:01:22Z",
+      "payload_time_utc_plus_8": "2026-12-02T08:01:22+08:00",
+      "core_hex": "d0533b78546b896f70dd9dfc06f70310",
+      "short_b": "g6i2",
+      "image_sha256": "a6b5340b5393b11c515a7e9585fea9b38e666c04ea3bba40419065c5cd4ee2c9",
+      "image_bytes": 2966
     },
     {
       "id": "sample-07",
